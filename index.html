@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shivani Workshop | Furniture</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f8f5ef;
+    color:#302018;
+}
+
+/* NAVIGATION */
+
+header{
+    background:#21150f;
+    padding:18px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    color:#d9a15b;
+    font-size:25px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#d9a15b;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    padding:50px 7%;
+
+    background:
+    linear-gradient(rgba(30,18,10,.72),rgba(30,18,10,.72)),
+    url("https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1600&q=80");
+
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#e2a45d;
+}
+
+.hero p{
+    font-size:21px;
+    margin-bottom:30px;
+}
+
+.button{
+    display:inline-block;
+    background:#c48643;
+    color:white;
+    padding:14px 28px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    margin:5px;
+}
+
+.button:hover{
+    background:#9b6028;
+}
+
+.button.white{
+    background:white;
+    color:#302018;
+}
+
+/* SECTIONS */
+
+section{
+    padding:80px 7%;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.title span{
+    color:#bd7936;
+}
+
+/* ABOUT */
+
+.about{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+}
+
+.about p{
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+/* FURNITURE */
+
+.furniture-section{
+    background:#eee4d5;
+}
+
+.furniture{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.product{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.product:hover{
+    transform:translateY(-10px);
+}
+
+.product-image{
+    height:220px;
+    background:#d8c2a8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.placeholder{
+    text-align:center;
+    color:#65452f;
+}
+
+.placeholder .emoji{
+    font-size:70px;
+    display:block;
+    margin-bottom:10px;
+}
+
+.product-info{
+    padding:25px;
+    text-align:center;
+}
+
+.product-info h3{
+    font-size:24px;
+    margin-bottom:8px;
+}
+
+.product-info p{
+    color:#666;
+}
+
+.click-text{
+    color:#bd7936;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* POPUP */
+
+.popup{
+    display:none;
+    position:fixed;
+    z-index:2000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.85);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.popup-content{
+    background:white;
+    width:90%;
+    max-width:700px;
+    border-radius:15px;
+    overflow:hidden;
+    text-align:center;
+    position:relative;
+}
+
+.popup-image{
+    height:450px;
+    background:#e5d2bb;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.popup-image .big-emoji{
+    font-size:150px;
+}
+
+.popup-info{
+    padding:25px;
+}
+
+.popup-info h2{
+    margin-bottom:10px;
+    color:#302018;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    font-size:35px;
+    color:white;
+    cursor:pointer;
+    background:#302018;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    line-height:40px;
+}
+
+/* SERVICES */
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.service{
+    background:white;
+    padding:35px 20px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.service-icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+/* CONTACT */
+
+.contact-section{
+    background:#302018;
+    color:white;
+}
+
+.contact{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+.contact p{
+    font-size:18px;
+    margin:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#170e09;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+footer span{
+    color:#d9a15b;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav a{
+        margin:0 6px;
+        font-size:14px;
+    }
+
+    .hero{
+        text-align:center;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .popup-image{
+        height:300px;
+    }
+
+    .popup-image .big-emoji{
+        font-size:100px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header>
+
+<div class="logo">
+🪵 Shivani Workshop
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#furniture">Furniture</a>
+<a href="#services">Services</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Crafting <span>Beautiful Furniture</span>
+</h1>
+
+<p>
+Quality furniture made with care, skill and craftsmanship.
+</p>
+
+<a href="#furniture" class="button">
+View Furniture
+</a>
+
+<a href="#contact" class="button white">
+Visit Workshop
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="title">
+About <span>Us</span>
+</h2>
+
+<div class="about">
+
+<p>
+Welcome to <strong>Shivani Workshop</strong>.
+</p>
+
+<p>
+We create quality furniture for homes and living spaces.
+Our workshop specializes in beds, sofas, tables, chairs and wardrobes.
+</p>
+
+<p>
+We focus on strong construction, beautiful designs and
+furniture made according to your requirements.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- FURNITURE -->
+
+<section class="furniture-section" id="furniture">
+
+<h2 class="title">
+Our <span>Furniture</span>
+</h2>
+
+<div class="furniture">
+
+
+<!-- BED -->
+
+<div class="product" onclick="openPopup('bed')">
+
+<div class="product-image">
+
+<div class="placeholder">
+
+<span class="emoji">🛏️</span>
+
+<strong>Bed</strong>
+
+</div>
+
+</div>
+
+<div class="product-info">
+
+<h3>🛏️ Beds</h3>
+
+<p>Comfortable and strong beds.</p>
+
+<div class="click-text">
+Click to view →
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SOFA -->
+
+<div class="product" onclick="openPopup('sofa')">
+
+<div class="product-image">
+
+<div class="placeholder">
+
+<span class="emoji">🛋️</span>
+
+<strong>Sofa</strong>
+
+</div>
+
+</div>
+
+<div class="product-info">
+
+<h3>🛋️ Sofas</h3>
+
+<p>Stylish and comfortable sofas.</p>
+
+<div class="click-text">
+Click to view →
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TABLE -->
+
+<div class="product" onclick="openPopup('table')">
+
+<div class="product-image">
+
+<div class="placeholder">
+
+<span class="emoji">🪵</span>
+
+<strong>Table</strong>
+
+</div>
+
+</div>
+
+<div class="product-info">
+
+<h3>🪵 Tables</h3>
+
+<p>Strong and beautiful tables.</p>
+
+<div class="click-text">
+Click to view →
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CHAIR -->
+
+<div class="product" onclick="openPopup('chair')">
+
+<div class="product-image">
+
+<div class="placeholder">
+
+<span class="emoji">🪑</span>
+
+<strong>Chair</strong>
+
+</div>
+
+</div>
+
+<div class="product-info">
+
+<h3>🪑 Chairs</h3>
+
+<p>Comfortable and stylish chairs.</p>
+
+<div class="click-text">
+Click to view →
+</div>
+
+</div>
+
+</div>
+
+
+<!-- WARDROBE -->
+
+<div class="product" onclick="openPopup('wardrobe')">
+
+<div class="product-image">
+
+<div class="placeholder">
+
+<span class="emoji">🚪</span>
+
+<strong>Wardrobe</strong>
+
+</div>
+
+</div>
+
+<div class="product-info">
+
+<h3>🚪 Wardrobes</h3>
+
+<p>Spacious wardrobes for your home.</p>
+
+<div class="click-text">
+Click to view →
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<div class="close" onclick="closePopup()">
+×
+</div>
+
+<div class="popup-image">
+
+<div class="big-emoji" id="popupEmoji">
+🛏️
+</div>
+
+</div>
+
+<div class="popup-info">
+
+<h2 id="popupTitle">
+Beds
+</h2>
+
+<p id="popupDescription">
+Beautiful and comfortable beds made by Shivani Workshop.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="title">
+Our <span>Services</span>
+</h2>
+
+<div class="services">
+
+<div class="service">
+
+<div class="service-icon">🔨</div>
+
+<h3>Custom Furniture</h3>
+
+<p>
+Furniture made according to your requirements.
+</p>
+
+</div>
+
+<div class="service">
+
+<div class="service-icon">🪵</div>
+
+<h3>Quality Woodwork</h3>
+
+<p>
+Carefully crafted wooden furniture.
+</p>
+
+</div>
+
+<div class="service">
+
+<div class="service-icon">📐</div>
+
+<h3>Custom Designs</h3>
+
+<p>
+Choose your preferred size and design.
+</p>
+
+</div>
+
+<div class="service">
+
+<div class="service-icon">🏠</div>
+
+<h3>Home Furniture</h3>
+
+<p>
+Furniture solutions for your home.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact-section" id="contact">
+
+<div class="contact">
+
+<h2 class="title">
+Visit <span>Shivani Workshop</span>
+</h2>
+
+<p>
+📍 9V7P+23M, Naharakanta Rd, Odisha 754001
+</p>
+
+<p>
+🕘 Opening Time: <strong>9:00 AM</strong>
+</p>
+
+<p>
+📞 Phone: <strong>Coming Soon</strong>
+</p>
+
+<a
+class="button"
+href="https://www.google.com/maps/search/?api=1&query=9V7P%2B23M%2C%20Naharakanta%20Rd%2C%20Odisha%20754001"
+target="_blank">
+
+📍 Open in Google Maps
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 <span>Shivani Workshop</span>
+</p>
+
+<p>
+Furniture made with care 🪵
+</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function openPopup(type){
+
+    const popup = document.getElementById("popup");
+    const emoji = document.getElementById("popupEmoji");
+    const title = document.getElementById("popupTitle");
+    const description = document.getElementById("popupDescription");
+
+    if(type === "bed"){
+
+        emoji.innerHTML = "🛏️";
+        title.innerHTML = "Beds";
+        description.innerHTML =
+        "Beautiful and comfortable beds made by Shivani Workshop.";
+
+    }
+
+    if(type === "sofa"){
+
+        emoji.innerHTML = "🛋️";
+        title.innerHTML = "Sofas";
+        description.innerHTML =
+        "Stylish and comfortable sofas for your living room.";
+
+    }
+
+    if(type === "table"){
+
+        emoji.innerHTML = "🪵";
+        title.innerHTML = "Tables";
+        description.innerHTML =
+        "Strong and beautiful tables made for your home.";
+
+    }
+
+    if(type === "chair"){
+
+        emoji.innerHTML = "🪑";
+        title.innerHTML = "Chairs";
+        description.innerHTML =
+        "Comfortable and stylish chairs made with care.";
+
+    }
+
+    if(type === "wardrobe"){
+
+        emoji.innerHTML = "🚪";
+        title.innerHTML = "Wardrobes";
+        description.innerHTML =
+        "Spacious wardrobes designed for your home.";
+
+    }
+
+    popup.style.display = "flex";
+}
+
+
+function closePopup(){
+
+    document.getElementById("popup").style.display = "none";
+
+}
+
+
+/* Close popup when clicking outside */
+
+window.onclick = function(event){
+
+    const popup = document.getElementById("popup");
+
+    if(event.target === popup){
+
+        popup.style.display = "none";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+<img src="images/bed.jpg" alt="Shivani Workshop Bed">
